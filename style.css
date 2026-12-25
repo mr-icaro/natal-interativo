@@ -1,0 +1,214 @@
+/* ===== Reset básico ===== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --natal-red: #c0392b;
+  --natal-green: #1e8449;
+  --natal-gold: #f1c40f;
+  --natal-dark: #0b3d2e;
+}
+
+body {
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+/* ===== Página inicial ===== */
+.page-home {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0b3d2e 0%, #1e8449 50%, #c0392b 100%);
+  padding: 24px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.card h1 {
+  color: var(--natal-red);
+  font-size: 1.8rem;
+  text-align: center;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 24px;
+  font-size: 0.95rem;
+}
+
+form { display: flex; flex-direction: column; gap: 6px; }
+
+label {
+  font-weight: 600;
+  color: #333;
+  margin-top: 12px;
+  font-size: 0.9rem;
+}
+
+input, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-family: inherit;
+  transition: border-color 0.2s;
+}
+
+input:focus, textarea:focus {
+  outline: none;
+  border-color: var(--natal-green);
+}
+
+textarea { resize: vertical; min-height: 80px; }
+
+#counter {
+  align-self: flex-end;
+  color: #999;
+  font-size: 0.8rem;
+}
+
+#counter.over { color: var(--natal-red); font-weight: 700; }
+
+.buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+button {
+  flex: 1;
+  padding: 14px;
+  border: none;
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.2s;
+}
+
+button:active { transform: scale(0.97); }
+
+#btn-enviar {
+  background: var(--natal-red);
+  color: #fff;
+}
+
+#btn-enviar:hover { background: #a93226; }
+
+button.secondary {
+  background: var(--natal-green);
+  color: #fff;
+}
+
+button.secondary:hover { background: #196f3d; }
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ===== Página de exibição ===== */
+.page-display {
+  background: linear-gradient(180deg, #0b3d2e 0%, #145a3a 40%, #1e8449 100%);
+  overflow: hidden;
+  position: relative;
+  height: 100vh;
+}
+
+.display-header {
+  position: relative;
+  z-index: 10;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 24px;
+  color: #fff;
+}
+
+.display-header h1 {
+  font-size: 1.4rem;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+}
+
+.back-link {
+  color: var(--natal-gold);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.stage {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* ===== Cards de frase flutuantes ===== */
+.phrase-card {
+  position: absolute;
+  max-width: 320px;
+  padding: 16px 20px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.95);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  font-size: 1.05rem;
+  line-height: 1.4;
+  color: #222;
+  opacity: 0;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+  will-change: transform, opacity;
+}
+
+.phrase-card .author {
+  display: block;
+  margin-top: 8px;
+  font-size: 0.8rem;
+  color: var(--natal-red);
+  font-weight: 700;
+  text-align: right;
+}
+
+/* Direções de entrada */
+.from-left   { transform: translateX(-120vw); }
+.from-right  { transform: translateX(120vw); }
+.from-top    { transform: translateY(-120vh); }
+.from-bottom { transform: translateY(120vh); }
+
+.phrase-card.visible {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+/* ===== Neve ===== */
+#snow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.snowflake {
+  position: absolute;
+  top: -10px;
+  color: #fff;
+  font-size: 1.2rem;
+  opacity: 0.8;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(105vh) rotate(360deg); }
+}

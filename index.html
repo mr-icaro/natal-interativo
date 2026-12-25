@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mural de Natal — Envie sua frase</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="page-home">
+  <main class="card">
+    <h1>🎄 Mural de Natal</h1>
+    <p class="subtitle">@icaruslab</p>
+    <p class="subtitle">Deixe sua mensagem natalina para o mundo ver.</p>
+
+    <form id="form-frase" autocomplete="off">
+      <label for="name">Seu nome</label>
+      <input type="text" id="name" name="name" maxlength="40" placeholder="Ex.: Maria" required />
+
+      <label for="phrase">Sua frase (até 100 caracteres)</label>
+      <textarea id="phrase" name="phrase" maxlength="100" rows="3"
+        placeholder="Ex.: Que o Natal traga paz e alegria para todos!" required></textarea>
+      <small id="counter">0 / 100</small>
+
+      <div class="buttons">
+        <button type="submit" id="btn-enviar">Enviar</button>
+        <button type="button" id="btn-ir" class="secondary">Ir para o mural →</button>
+      </div>
+    </form>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
